@@ -1,0 +1,21 @@
+
+# Use official Node.js LTS image
+FROM node:22-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install production dependencies
+RUN npm ci --omit=dev
+
+# Copy application source code
+COPY . .
+
+# Expose application port
+EXPOSE 3001
+
+# Start the application
+CMD ["npm", "start"]
